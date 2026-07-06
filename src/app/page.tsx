@@ -13,10 +13,12 @@ export default function Home() {
 
   return (
     <div className="flex flex-col">
-      <section className="relative overflow-hidden bg-primary py-12 text-primary-foreground md:py-20">
+      <section className="cadastral-grid relative overflow-hidden border-b-2 border-primary bg-primary py-14 text-primary-foreground md:py-24">
         <div className="container relative z-10 mx-auto px-4 text-center">
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.24em] text-accent">Monitor Vivienda · Monitor 9.0</p>
-          <h1 className="mx-auto mb-6 max-w-3xl text-3xl font-bold leading-tight tracking-tight md:text-5xl">
+          <p className="mb-5 inline-block border border-accent/60 px-3 py-1 font-code text-[11px] font-medium uppercase tracking-[0.28em] text-accent">
+            Monitor Vivienda · Monitor 9.0
+          </p>
+          <h1 className="mx-auto mb-6 max-w-3xl font-headline text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl">
             {t('hero_title')}
           </h1>
           <div className="mx-auto mb-8 max-w-3xl space-y-4 text-start text-sm leading-relaxed opacity-90 md:text-center md:text-base">
@@ -24,21 +26,21 @@ export default function Home() {
             <p>{t('hero_text_2')}</p>
             <p>{t('hero_text_3')}</p>
             <p>{t('hero_text_4')}</p>
-            <p className="font-semibold text-white">{t('hero_text_5')}</p>
+            <p className="font-semibold text-primary-foreground">{t('hero_text_5')}</p>
           </div>
-          <p className="mb-6 text-xs font-medium opacity-80">{t('hero_cta_hint')}</p>
-          <div className="mb-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <p className="mb-6 font-code text-xs uppercase tracking-wide opacity-70">{t('hero_cta_hint')}</p>
+          <div className="mb-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button asChild size="lg" className="h-14 rounded-full bg-accent px-8 text-lg text-accent-foreground shadow-lg transition-transform hover:scale-105 hover:bg-accent/90">
               <a href={tallyUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
                 {t('hero_cta_start')} <ArrowRight className={`h-5 w-5 ${language === 'ar' ? 'rotate-180' : ''}`} />
               </a>
             </Button>
-            <Button variant="outline" size="lg" className="h-14 rounded-full border-white/20 bg-white/10 px-8 text-lg text-white transition-transform hover:scale-105 hover:bg-white/20" asChild>
+            <Button variant="outline" size="lg" className="h-14 rounded-full border-2 border-primary-foreground/30 bg-transparent px-8 text-lg text-primary-foreground transition-transform hover:scale-105 hover:bg-primary-foreground/10" asChild>
               <Link href="/capacidad"><Gauge className="mr-2 h-5 w-5" />{t('hero_cta_capacity')}</Link>
             </Button>
           </div>
-          <div className="mx-auto max-w-xl rounded-xl border border-white/10 bg-black/20 p-4 backdrop-blur-sm">
-            <p className="mt-1 text-[10px] opacity-90 md:text-xs">{t('legal_notice')}</p>
+          <div className="stamp-border mx-auto max-w-xl bg-primary/40 p-4 text-accent/90 backdrop-blur-sm">
+            <p className="mt-1 font-code text-[10px] tracking-wide opacity-90 md:text-xs">{t('legal_notice')}</p>
           </div>
         </div>
       </section>
