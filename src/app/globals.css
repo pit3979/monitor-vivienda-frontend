@@ -4,68 +4,68 @@
 
 @layer base {
   :root {
-    /* Background: #EEF0F2 (Gris claro azulado) */
-    --background: 210 11% 94%;
-    --foreground: 220 20% 15%;
-    
-    /* Card: White */
-    --card: 0 0% 100%;
-    --card-foreground: 220 20% 15%;
-    
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 20% 15%;
-    
-    /* Primary: #1B52B3 (Azul profundo) */
-    --primary: 219 74% 41%;
-    --primary-foreground: 210 40% 98%;
-    
-    /* Secondary: Light gray */
-    --secondary: 210 20% 90%;
-    --secondary-foreground: 219 74% 41%;
-    
-    --muted: 210 20% 90%;
-    --muted-foreground: 220 10% 45%;
-    
-    /* Accent: #12C1CC (Cian vibrante) */
-    --accent: 184 84% 44%;
-    --accent-foreground: 0 0% 100%;
-    
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    
-    --border: 220 13% 85%;
-    --input: 220 13% 85%;
-    --ring: 219 74% 41%;
-    
-    --radius: 0.75rem;
+    /* Background: #FBF8F0 (papel cálido) */
+    --background: 45 40% 97%;
+    --foreground: 211 37% 17%;
 
-    --chart-1: 219 74% 41%;
-    --chart-2: 184 84% 44%;
-    --chart-3: 200 60% 30%;
-    --chart-4: 170 50% 40%;
-    --chart-5: 210 20% 20%;
+    /* Card: blanco cálido */
+    --card: 45 35% 99%;
+    --card-foreground: 211 37% 17%;
+
+    --popover: 45 35% 99%;
+    --popover-foreground: 211 37% 17%;
+
+    /* Primary: #1B2A3A (tinta / azul de archivo territorial) */
+    --primary: 211 37% 17%;
+    --primary-foreground: 43 41% 92%;
+
+    /* Secondary: #E4D9BE (arena / papel catastral) */
+    --secondary: 43 41% 82%;
+    --secondary-foreground: 211 37% 17%;
+
+    --muted: 43 30% 92%;
+    --muted-foreground: 211 20% 40%;
+
+    /* Accent: #A8522E (óxido / sello) */
+    --accent: 18 57% 42%;
+    --accent-foreground: 43 41% 96%;
+
+    --destructive: 0 65% 45%;
+    --destructive-foreground: 43 41% 96%;
+
+    --border: 43 25% 80%;
+    --input: 43 25% 80%;
+    --ring: 18 57% 42%;
+
+    --radius: 0.5rem;
+
+    --chart-1: 211 37% 17%;
+    --chart-2: 18 57% 42%;
+    --chart-3: 176 41% 31%;
+    --chart-4: 43 41% 60%;
+    --chart-5: 211 20% 45%;
   }
 
   .dark {
-    --background: 222 47% 11%;
-    --foreground: 210 40% 98%;
-    --card: 222 47% 11%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222 47% 11%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 222 47% 11%;
-    --secondary: 217 32% 17%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217 32% 17%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 184 84% 44%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217 32% 17%;
-    --input: 217 32% 17%;
-    --ring: 224 76% 48%;
+    --background: 211 37% 10%;
+    --foreground: 43 41% 92%;
+    --card: 211 37% 13%;
+    --card-foreground: 43 41% 92%;
+    --popover: 211 37% 13%;
+    --popover-foreground: 43 41% 92%;
+    --primary: 43 41% 82%;
+    --primary-foreground: 211 37% 13%;
+    --secondary: 211 25% 22%;
+    --secondary-foreground: 43 41% 92%;
+    --muted: 211 25% 22%;
+    --muted-foreground: 43 20% 65%;
+    --accent: 18 57% 52%;
+    --accent-foreground: 211 37% 13%;
+    --destructive: 0 62.8% 40%;
+    --destructive-foreground: 43 41% 92%;
+    --border: 211 25% 22%;
+    --input: 211 25% 22%;
+    --ring: 18 57% 52%;
   }
 }
 
@@ -75,5 +75,18 @@
   }
   body {
     @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .cadastral-grid {
+    background-image:
+      linear-gradient(hsl(var(--primary) / 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.08) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .stamp-border {
+    border: 2px solid currentColor;
+    position: relative;
   }
 }
