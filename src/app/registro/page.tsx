@@ -1,15 +1,26 @@
 "use client";
 
+import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Smartphone, FileText, ArrowLeft, ExternalLink } from "lucide-react";
+import { Smartphone, FileText, ArrowLeft, ExternalLink, ShieldCheck } from "lucide-react";
 import Link from 'next/link';
 import { useTranslation } from "@/context/language-context";
 import { TALLY_LINKS } from '@/translations';
+import FormWritten from '@/components/FormWritten';
 
 export default function RegistroPage() {
   const { t, language } = useTranslation();
   const tallyUrl = TALLY_LINKS[language];
+  const [mostrarFormulario, setMostrarFormulario] = useState(false);
+
+  if (mostrarFormulario) {
+    return (
+      <div className="container mx-auto px-4 py-12 max-w-3xl">
+        <FormWritten onCancel={() => setMostrarFormulario(false)} />
+      </div>
+    );
+  }
 
   return (
     <div className="container mx-auto px-4 py-12 max-w-4xl">
@@ -20,6 +31,24 @@ export default function RegistroPage() {
         </p>
       </div>
 
+      <Card className="shadow-sm border-primary/30 bg-primary/5 mb-8">
+        <CardHeader className="text-center pt-10">
+          <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <ShieldCheck className="w-10 h-10 text-primary" />
+          </div>
+          <CardTitle className="text-2xl">Registro directo (recomendado)</CardTitle>
+          <CardDescription className="text-base pt-2">
+            Tu ficha se guarda de forma anónima y se cruza en tiempo real con la capacidad territorial de tu municipio.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="pb-10 flex justify-center">
+          <Button size="lg" className="rounded-full px-8 h-12 gap-2" onClick={() => setMostrarFormulario(true)}>
+            Empezar registro
+          </Button>
+        </CardContent>
+      </Card>
+
+      <p className="text-center text-sm text-muted-foreground mb-4">También puedes usar el formulario externo (Tally), si lo prefieres:</p>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <Card className="shadow-sm border-primary/20">
           <CardHeader className="text-center pt-10">
@@ -32,7 +61,7 @@ export default function RegistroPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="pb-10 flex justify-center">
-            <Button asChild size="lg" className="rounded-full px-8 h-12 gap-2">
+            <Button asChild size="lg" variant="outline" className="rounded-full px-8 h-12 gap-2">
               <a href={tallyUrl} target="_blank" rel="noopener noreferrer">
                 {t('form_standard_btn')} <ExternalLink className="w-4 h-4" />
               </a>
